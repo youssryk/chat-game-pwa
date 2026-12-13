@@ -1,5 +1,5 @@
 /* لعبة الشات — service worker */
-const CACHE_NAME = 'chat-game-v1';
+const CACHE_NAME = 'chat-game-v2';
 const PRECACHE = [
   './',
   './index.html',
