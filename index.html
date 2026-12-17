@@ -395,6 +395,75 @@
   @media (prefers-reduced-motion: reduce) {
     * { animation-duration: .01s !important; transition-duration: .01s !important; }
   }
+
+  /* ===== محاكاة أزرار سكرين شوت الأندرويد (قياسات 720px ÷ 2) ===== */
+  .topbar { background: #25832d; }
+  .statusline { padding: 5px 12px 0; font-size: 12.5px; }
+  .callbanner { padding: 9px 10px 11px; font-size: 16px; gap: 7px; }
+  .callbanner svg { width: 20px; height: 14px; }
+
+  .chathead { height: 58px; padding: 0 2px 0 0; gap: 0; border-bottom: none; }
+  .chathead .iconbtn { width: 48px; height: 48px; min-width: 48px; min-height: 48px; color: #5540ff; }
+  .chathead #backBtn { width: 38px; min-width: 38px; }
+  .avatar-lg { width: 38px; height: 38px; }
+  .dot { width: 11px; height: 11px; border-width: 2px; right: -1px; bottom: -1px; }
+  .headnames { padding-inline-start: 8px; }
+  .headnames .nm { font-size: 16.5px; font-weight: 600; }
+  .headnames .st { font-size: 13px; margin-top: 1px; }
+
+  .chat { padding: 8px 8px 10px; }
+  .row { gap: 6px; margin: 2px 0; }
+  .row .spacer { width: 35px; }
+  .avatar-sm { width: 29px; height: 29px; }
+  .dot-sm { width: 9px; height: 9px; border-width: 1.5px; }
+  .bubble { max-width: 74%; padding: 8px 12px; border-radius: 18px; font-size: 16px; line-height: 1.3; }
+  .bubble.her { background: #f0f0f0; border-bottom-left-radius: 18px; }
+  .bubble.me { background: #0109b2; border-bottom-right-radius: 18px; }
+  .bubble.emoji-big { background: transparent; }
+  .reaction {
+    bottom: -10px; inset-inline-end: auto; right: 10px;
+    width: 34px; height: 20px; padding: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: #f0f0f0; font-size: 11px; box-shadow: none;
+  }
+
+  /* voice notes: blue bubble 228x59, play circle 37, forward circle 34 */
+  .row.voice-row { align-items: center; gap: 12px; margin: 4px 0; }
+  .forwardbtn {
+    width: 34px; height: 34px; min-width: 34px; min-height: 34px;
+    border-radius: 50%; background: #e9ebee; color: #111; flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .forwardbtn:active { background: #d8dbe0; transform: scale(.92); }
+  .bubble.voice { width: 228px; max-width: calc(100% - 58px); padding: 11px 14px 11px 11px; border-radius: 16px; }
+  .voicenote { gap: 10px; min-width: 0; }
+  .vn-play {
+    width: 37px; height: 37px; min-width: 37px; min-height: 37px;
+    background: #00055e; color: #fff; font-size: 15px; padding: 0;
+  }
+  .bubble.her .vn-play { background: #0109b2; }
+  .vn-bars { gap: 3px; height: 32px; }
+  .vn-bars i { width: 3px; border-radius: 2px; }
+  .vn-time { font-size: 13px; min-width: 30px; text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* input pill: full width, 44 high, plus inside left, oval send right */
+  .inputbar { padding: 6px 12px calc(8px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); gap: 0; }
+  .pill { min-height: 44px; height: 44px; background: #f5f5f5; padding: 4px 4px 4px 6px; }
+  .pill input { font-size: 16.5px; min-height: 36px; padding: 0 2px; }
+  .pill .iconbtn {
+    width: 36px; height: 36px; min-width: 36px; min-height: 36px;
+    color: #5540ff; flex: 0 0 auto;
+  }
+  .pill .plusbtn { color: #0109b2; }
+  .pill .searchbtn { display: none; color: #0109b2; }
+  .pill .searchbtn.show { display: inline-flex; }
+  .kissbtn { width: 36px; height: 36px; min-width: 36px; min-height: 36px; font-size: 24px; }
+  .sendbtn {
+    width: 52px; height: 36px; min-width: 52px; min-height: 36px;
+    border-radius: 999px; background: #0109b2; color: #fff; flex: 0 0 auto;
+  }
+  .sendbtn:active { background: #00078f; transform: scale(.95); }
+  .installwrap { bottom: calc(66px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
 </style>
 </head>
 <body>
@@ -403,19 +472,19 @@
   <!-- green strip -->
   <div class="topbar">
     <div class="statusline">
-      <span>7:30</span>
-      <span class="sicons"><span>LTE</span><span>5G</span><span>56%</span><span>▰</span></span>
+      <span>10:10</span>
+      <span class="sicons"><span>LTE</span><span>5G</span><span>60%</span><span>▰</span></span>
     </div>
     <div class="callbanner">
       <svg width="22" height="16" viewBox="0 0 24 18" fill="#fff" aria-hidden="true"><rect x="0" y="2" width="16" height="14" rx="3"/><path d="M16 8.2 23 4v10l-7-4.2z"/></svg>
-      <span>Youssry Khalil · 03:22</span>
+      <span>Youssry Khalil · 14:00</span>
     </div>
   </div>
 
   <!-- chat header -->
   <div class="chathead">
     <button class="iconbtn" id="backBtn" aria-label="رجوع">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 5.5 4.5 12 11 18.5"/></svg>
     </button>
     <div class="avatarwrap">
       <img class="avatar-lg" src="data:image/jpeg;base64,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" alt="Youssry Khalil" />
@@ -429,10 +498,10 @@
       <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 3.2c.3-.3.8-.4 1.2-.2l1.9 1c.4.2.6.7.5 1.1l-.5 2c-.1.4.1.8.4 1.1.8 1 1.8 1.9 2.9 2.6.3.2.7.2 1 0l1.8-.9c.4-.2.9-.1 1.2.2l1.5 1.7c.3.4.4.9.1 1.3-.6 1-1.6 1.8-2.7 2.1-.5.1-1 .1-1.5-.1-2.8-.9-5.4-2.6-7.4-4.9C4.9 7.9 4 5.6 3.7 3.9c0-.3.1-.5.3-.7l2.6 0z" transform="scale(1.05)"/></svg>
     </button>
     <button class="iconbtn" id="videoBtn" aria-label="مكالمة فيديو">
-      <svg width="29" height="29" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="6" width="13.5" height="12" rx="3"/><path d="M15.5 10.6 21.5 7v10l-6-3.6z"/></svg>
+      <svg width="31" height="31" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="6" width="13.5" height="12" rx="3"/><path d="M15.5 10.6 21.5 7v10l-6-3.6z"/></svg>
     </button>
     <button class="iconbtn" id="infoBtn" aria-label="معلومات">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none"/><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="currentColor"/></svg>
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><circle cx="12" cy="7.6" r="1.7" fill="#fff"/><rect x="10.7" y="10.6" width="2.6" height="6.4" rx="1.3" fill="#fff"/></svg>
     </button>
   </div>
 
@@ -497,22 +566,25 @@
 
   <!-- input bar -->
   <div class="inputbar">
-    <button class="iconbtn plusbtn" id="plusBtn" aria-label="المزيد">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-    </button>
     <div class="pill">
-      <input id="msgInput" type="text" placeholder="Message" autocomplete="off" enterkeyhint="send" />
-      <button class="iconbtn" id="micBtn" aria-label="رسالة صوتية" style="color:#5a4ff3">
-        <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 1 0-7 0v5A3.5 3.5 0 0 0 12 15z"/><path d="M18.5 11.5a6.5 6.5 0 0 1-13 0H3.8a8.2 8.2 0 0 0 7.3 8.1v2.9h1.8v-2.9a8.2 8.2 0 0 0 7.3-8.1h-1.7z"/></svg>
+      <button class="iconbtn plusbtn" id="plusBtn" aria-label="المزيد">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 4.5v15M4.5 12h15"/></svg>
       </button>
-      <button class="iconbtn" id="smileyBtn" aria-label="إيموجي" style="color:#5a4ff3">
-        <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-3.2 6.2a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zm6.4 0a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zM12 18.4c-2.5 0-4.6-1.5-5.4-3.7h1.9c.7 1.3 2 2.1 3.5 2.1s2.8-.8 3.5-2.1h1.9c-.8 2.2-2.9 3.7-5.4 3.7z"/></svg>
+      <input id="msgInput" type="text" dir="auto" placeholder="Message" autocomplete="off" enterkeyhint="send" />
+      <button class="iconbtn" id="micBtn" aria-label="رسالة صوتية">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 1 0-7 0v5A3.5 3.5 0 0 0 12 15z"/><path d="M18.5 11.5a6.5 6.5 0 0 1-13 0H3.8a8.2 8.2 0 0 0 7.3 8.1v2.9h1.8v-2.9a8.2 8.2 0 0 0 7.3-8.1h-1.7z"/></svg>
+      </button>
+      <button class="iconbtn" id="smileyBtn" aria-label="إيموجي">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-3.2 6.2a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zm6.4 0a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zM12 18.4c-2.5 0-4.6-1.5-5.4-3.7h1.9c.7 1.3 2 2.1 3.5 2.1s2.8-.8 3.5-2.1h1.9c-.8 2.2-2.9 3.7-5.4 3.7z"/></svg>
+      </button>
+      <button class="kissbtn" id="kissBtn" aria-label="بوسة">😘</button>
+      <button class="iconbtn searchbtn" id="searchBtn" aria-label="بحث">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
       </button>
       <button class="sendbtn" id="sendBtn" aria-label="إرسال">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg>
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M2.2 21.2 23 12 2.2 2.8v7.1L17 12 2.2 14.1z"/></svg>
       </button>
     </div>
-    <button class="kissbtn" id="kissBtn" aria-label="بوسة">😘</button>
   </div>
 
   <!-- fake call screen -->
@@ -773,8 +845,10 @@
   function updateSend() {
     var has = input.value.trim().length > 0;
     sendBtn.classList.toggle('show', has);
+    document.getElementById('searchBtn').classList.toggle('show', has);
     document.getElementById('micBtn').style.display = has ? 'none' : '';
     document.getElementById('smileyBtn').style.display = has ? 'none' : '';
+    document.getElementById('kissBtn').style.display = has ? 'none' : '';
   }
   input.addEventListener('input', updateSend);
   function sendText() {
@@ -826,6 +900,8 @@
   preventBlur(document.getElementById('micBtn'));
   document.getElementById('smileyBtn').addEventListener('click', function () { var had = inputHadFocus; toggleTray(); refocusIfHadFocus(had); });
   document.getElementById('plusBtn').addEventListener('click', function () { var had = inputHadFocus; toggleTray(); refocusIfHadFocus(had); });
+  preventBlur(document.getElementById('searchBtn'));
+  document.getElementById('searchBtn').addEventListener('click', function () { var had = inputHadFocus; toggleTray(); refocusIfHadFocus(had); });
 
   /* ---------- voice note (fake recording) ---------- */
   var recbar = document.getElementById('recbar');
@@ -838,19 +914,22 @@
   }
   var recording = false, recSec = 0, recInt = null, recHadFocus = false;
   function fmtTime(s) { return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
-  function makeVoiceNote(mine) {
+  function makeVoiceNote(mine, durText, beforeEl) {
     var row = document.createElement('div');
-    row.className = 'row ' + (mine ? 'me' : 'her-row');
+    row.className = 'row voice-row ' + (mine ? 'me' : 'her-row');
     var bars = '';
-    var heights = [10, 18, 24, 14, 26, 20, 12, 22, 28, 16, 24, 12, 20, 26, 14, 18, 10, 16];
+    var heights = [12, 20, 28, 16, 31, 24, 14, 26, 32, 18, 28, 14, 22, 30, 16, 20, 12, 18];
     heights.forEach(function (h) { bars += '<i style="height:' + h + 'px"></i>'; });
-    var inner = '<div class="voicenote"><button class="vn-play" aria-label="تشغيل الرسالة الصوتية">▶</button><div class="vn-bars">' + bars + '</div><span class="vn-time">0:07</span></div>';
+    var playSVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    var inner = '<div class="voicenote"><button class="vn-play" aria-label="تشغيل الرسالة الصوتية">' + playSVG + '</button><div class="vn-bars">' + bars + '</div><span class="vn-time">' + (durText || '0:07') + '</span></div>';
     if (mine) {
-      row.innerHTML = '<div class="bubble me pop-in">' + inner + '</div>';
+      row.innerHTML = '<button class="forwardbtn" aria-label="تحويل الرسالة"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19c0-5.2 3.2-8.5 8.5-8.5H15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M12.5 4.5 19 10.5l-6.5 6z" fill="currentColor"/></svg></button><div class="bubble me voice pop-in">' + inner + '</div>';
     } else {
-      row.innerHTML = avatarHTML() + '<div class="bubble her pop-in">' + inner + '</div>';
+      row.innerHTML = avatarHTML() + '<div class="bubble her voice pop-in">' + inner + '</div>';
     }
-    chat.appendChild(row);
+    if (beforeEl && beforeEl.parentNode === chat) chat.insertBefore(row, beforeEl); else chat.appendChild(row);
+    var fwd = row.querySelector('.forwardbtn');
+    if (fwd) fwd.addEventListener('click', function (ev) { ev.stopPropagation(); blipPop(); toast('اتحوّلت 😘'); });
     var bubble = row.querySelector('.bubble');
     var playBtn = row.querySelector('.vn-play');
     var barsEl = row.querySelector('.vn-bars');
@@ -859,7 +938,7 @@
       ac(); melody();
       barsEl.classList.add('playing');
       playBtn.textContent = '♪';
-      setTimeout(function () { barsEl.classList.remove('playing'); playBtn.textContent = '▶'; }, 1500);
+      setTimeout(function () { barsEl.classList.remove('playing'); playBtn.innerHTML = playSVG; }, 1500);
     });
     bubble.addEventListener('click', function () { addReaction(bubble); });
     scrollDown();
@@ -891,6 +970,9 @@
       if (recSec >= 3) stopRecording(true);
     }, 1000);
   });
+
+  makeVoiceNote(true, '0:12', document.getElementById('initialTypingRow'));
+  makeVoiceNote(true, '0:03', document.getElementById('initialTypingRow'));
 
   /* ---------- fake call ---------- */
   var callscreen = document.getElementById('callscreen');
